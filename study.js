@@ -20,6 +20,12 @@ let panes=[],low=0,high=160,stamp=0,version=0,playingID=0,drag=null;
 const streams=new Map();
 const sec=f=>(f+.22)/16;
 const code=(i)=>String(i).padStart(3,'0');
+// The panorama opens at frame 64. Frame 62 is the preceding shared keyframe.
+// Both -bloom files are stream copies of the original 62–128 frames.
+function sourceAt(path,f){
+ const offset=path.startsWith('room/')&&f>=62?62:0;
+ return {m:movie(path+(offset?'-bloom':'')),frame:f-offset};
+}
 function movie(path){
  let m=streams.get(path);
  if(m){streams.delete(path);streams.set(path,m);return m}
@@ -45,10 +51,21 @@ function at(m,f,serial){
    if(serial!==stamp||m.frame===f)return;
    let v=m.v;
    await new Promise((res,rej)=>{
+     // Slow range requests may take several seconds. Only time out a stalled transfer.
      let timeout;
-     const finish=e=>{clearTimeout(timeout);v.removeEventListener('seeked',finish);if(e&&v.readyState>=2)res();else rej(new Error('Seek failed '+m.path+' @ '+f))};
-     v.addEventListener('seeked',finish);timeout=setTimeout(()=>finish(null),6000);
-     v.currentTime=sec(f);
+     const reset=()=>{clearTimeout(timeout);timeout=setTimeout(finish,30000)};
+     const finish=e=>{
+       clearTimeout(timeout);
+       v.removeEventListener('seeked',finish);
+       v.removeEventListener('error',finish);
+       v.removeEventListener('progress',reset);
+       if(e?.type==='seeked'&&v.readyState>=2)res();
+       else rej(new Error('Seek failed '+m.path+' @ '+f));
+     };
+     v.addEventListener('seeked',finish);
+     v.addEventListener('error',finish);
+     v.addEventListener('progress',reset);
+     reset();m.frame=null;v.currentTime=sec(f);
    });
    m.frame=f;
  };
@@ -110,7 +127,7 @@ function makePanel([path,label,f,letter],i){
  panel.innerHTML=`<div class="frame"><canvas width="832" height="480" aria-label="${label}"></canvas><svg class="mask" viewBox="0 0 832 480" xmlns="http://www.w3.org/2000/svg"></svg></div><div class="plate">${letter?'<b>'+letter+'</b>':''}<span>${label}</span>${f!=null?'<em>F '+code(f)+'</em>':''}</div>`;
  let sheet=panel.querySelector('canvas');
  if(state.scene==='room'){sheet.width=1920;sheet.height=856}
- let item={panel,sheet,ct:sheet.getContext('2d',{alpha:false}),mask:panel.querySelector('.mask'),m:movie(path),path,f,label};
+ let item={panel,sheet,ct:sheet.getContext('2d',{alpha:false}),mask:panel.querySelector('.mask'),m:null,path,f,label};
  if(state.scene==='life'&&state.id==='all'){
    let link=document.createElement('button');link.innerHTML=svg('zoom');link.className='expandone icon';link.setAttribute('aria-label','Open '+label);link.onclick=()=>openScene('life',variants[i],{t:state.t});panel.appendChild(link);
  }
@@ -249,7 +266,9 @@ async function draw(t){
   await Promise.all(list.map(async pane=>{
     let frame=pane.f??t;
     if(pane.fixedPainted)return;
-    await at(pane.m,frame,serial);
+    const source=sourceAt(pane.path,frame);
+    pane.m=source.m;
+    await at(pane.m,source.frame,serial);
     if(serial!==stamp)return;
     if(pane.f!=null){
       pane.ct.drawImage(pane.m.v,0,0);pane.fixedPainted=true;
@@ -260,6 +279,7 @@ async function draw(t){
     if(p.f==null)p.ct.drawImage(p.m.v,0,0);
     overlay(i,t);
   });
+  $('#notice').hidden=true;
   $('#panels').classList.add('loaded');
   $('#panels').dataset.drawn=t;
  }catch(e){
