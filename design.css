@@ -289,7 +289,7 @@ canvas,.mask{width:100%;height:100%;display:block;object-fit:contain;flex:none}
 #cinema .x{transition:opacity .4s}
 #cinema.quiet .x:not(:focus-visible){opacity:0;pointer-events:none}
 #curtain{position:absolute;inset:0;display:grid;place-items:center;text-align:center;isolation:isolate;overflow:auto;padding:min(4vw,6vh) 2vw}
-#curtain::before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(#100e0b69,#100d0acf),url('dawn.jpg?v=perennial4') center/cover;filter:blur(18px) brightness(.54);transform:scale(1.16)}
+#curtain::before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(#100e0b69,#100d0acf),url('dawn.jpg?v=roses6') center/cover;filter:blur(18px) brightness(.54);transform:scale(1.16)}
 #curtain h2{margin:.3em 0 .58em;font:500 clamp(30px,5.3vw,11vh)/1 Corm,Georgia,serif;letter-spacing:-.028em}
 #curtain i{color:#ffceac}
 .choice{margin:auto;animation:arrive .72s ease both}
@@ -322,7 +322,7 @@ canvas,.mask{width:100%;height:100%;display:block;object-fit:contain;flex:none}
 #cinema #begin:focus-visible .glass{box-shadow:0 0 0 3px #fffbde33}
 #cinema video::cue{font-family:DM,sans-serif}
 
-#veil{position:absolute;inset:0;background:linear-gradient(#0001,#10080755),url('dawn.jpg?v=perennial4') center/cover;opacity:0;pointer-events:none}
+#veil{position:absolute;inset:0;background:linear-gradient(#0001,#10080755),url('dawn.jpg?v=roses6') center/cover;opacity:0;pointer-events:none}
 #cinema.waking #veil{opacity:1}
 #cinema.waking.playing #veil{opacity:0;transition:opacity 1.45s ease-in-out}
 #cinema #begin{z-index:3;background:none}

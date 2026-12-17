@@ -4,9 +4,9 @@
 
 ## Film
 
-Flowers open in succession. From 5.68 to 14.43 seconds, the camera circles the entire water garden while the flowers stay rooted in place. It then approaches a pink rose. At 20 seconds, a petal comes loose and drifts down to the water.
+Flowers open in succession. From 5.68 to 14.43 seconds, the camera circles the entire water garden while the flowers stay rooted in place. The camera moves in on a pale pink rose surrounded by four other roses. At 20 seconds, its lower outer petal comes loose and drifts down to the water.
 
-For this 50-second film, we rendered a crocus, lilies, a dahlia and a pink rose separately with our model, each from multiple viewpoints. We composited the flower sequences, surrounding vegetation and water in a shared 3D scene. The falling rose petal is a visual effect.
+For this 50-second film, we rendered a crocus, lilies, a dahlia and five roses separately with our model, each from multiple viewpoints. We composited the flower sequences, surrounding vegetation and water in a shared 3D scene. The model renders the flower with and without the selected petal. We used the petal’s appearance on the flower to texture a 3D surface and animated its descent to the water.
 
 After the film, **Keep the petal** and **Let it fall** replay seconds 14–30 with two outcomes. Each branch lasts 16 seconds.
 
@@ -16,6 +16,6 @@ After the film, **Keep the petal** and **Let it fall** replay seconds 14–30 wi
 
 ## Interactive studies
 
-[Edit the rose](https://raconiy.github.io/the-unforgetting-bloom/#rose) or [orbit the lilies](https://raconiy.github.io/the-unforgetting-bloom/#lily) to compare shaded 3D proxies with full-model renders. The controls select precomputed sequences. Playback speed is independent of inference time.
+[Explore rose edits](https://raconiy.github.io/the-unforgetting-bloom/#rose) or [orbit the lilies](https://raconiy.github.io/the-unforgetting-bloom/#lily) to compare shaded 3D proxies with full-model renders. The editing study uses a different rose from the one in the film. The controls select precomputed sequences. Playback speed is independent of inference time.
 
 Open `index.html` in a desktop browser. In the studies, press Space to play or pause, the arrow keys to step through frames and F for full screen. Font licenses are in `fonts/`.
