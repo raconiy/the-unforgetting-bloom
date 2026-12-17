@@ -4,7 +4,7 @@
 
 ## Film
 
-Flowers open in succession. From 5.68 to 14.43 seconds, the camera circles the entire water garden while the flowers stay rooted in place. The camera moves in on a pale pink rose surrounded by four other roses. At 20 seconds, its lower outer petal comes loose and drifts down to the water.
+Flowers open in succession. From 5.68 to 14.43 seconds, the camera circles the entire water garden while the flowers stay rooted in place. The camera moves in on a pale pink rose surrounded by four other roses. At 20 seconds, its lower outer petal comes loose. Only the central bloom briefly reveals its 3D proxy, with the selected petal in warm peach. The rose returns to its rendered appearance as the petal begins to fall. The garden, camera and light remain continuous.
 
 For this 50-second film, we rendered a crocus, lilies, a dahlia and five roses separately with our model, each from multiple viewpoints. We composited the flower sequences, surrounding vegetation and water in a shared 3D scene. The model renders the flower with and without the selected petal. We used the petal’s appearance on the flower to texture a 3D surface and animated its descent to the water.
 
