@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0c0b">
+<meta name="description" content="A short film and an interactive garden. Follow a flower through growth, a full turn and a return to an earlier state.">
+<meta property="og:image" content="https://raconiy.github.io/the-unforgetting-bloom/dawn.jpg">
+<meta property="og:title" content="The Unforgetting Bloom">
 <title>The Unforgetting Bloom · Interactive Flower Animation</title>
-<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="design.css?v=film3">
 <link rel="icon" href="flower.svg">
 </head>
 <body>
@@ -24,8 +27,8 @@
     <h1>The Unforgetting<br><i>Bloom</i></h1>
     <p>Grow, turn, and edit a flower. Return to the same petals as they unfold.</p>
     <div class="actions">
-      <button id="enter" class="cta">Explore the garden <span data-icon="arrow"></span></button>
-      <button class="filmstart"><span data-icon="play"></span> Watch the tour</button>
+      <button class="filmstart cta"><span data-icon="play"></span> Watch the film</button>
+      <button id="enter">Explore the garden <span data-icon="arrow"></span></button>
     </div>
   </div>
   <footer class="gardenfoot">
@@ -64,8 +67,26 @@
   <p>As a flower grows, its surface moves through space. We store appearance on the moving tissue and retrieve it at the organ’s current stage of growth.</p>
   <p>Choose a flower or an intervention to explore precomputed paths. Each clip pairs a shaded 3D proxy with a full-model rendering. The controls select and scrub recorded branches. Playback speed is independent of inference time.</p>
   <p>The opening garden is an arrangement of individual renders. The life cycles use authored geometry, changing appearance cues and tissue pigmentation. The other studies isolate growth, motion and editing.</p>
+  <p>The short film combines individual renders, a camera moving through layered flowers, optical-flow retiming and an original score. The airborne petal is a 3D animation textured from the selected petal. To inspect the model output and geometry, open Petal edit.</p>
   <div class="keys"><span><kbd>Space</kbd> Play</span><span><kbd>←</kbd><kbd>→</kbd> Step</span><span><kbd>F</kbd> Full screen</span><span><kbd>Esc</kbd> Back</span></div>
 </dialog>
-<dialog id="cinema"><button class="icon x" aria-label="Close film" data-icon="close"></button><video controls playsinline preload="none" src="tour.mp4"></video></dialog>
-<script src="tracks.js"></script><script src="garden.js"></script><script src="detail.js"></script><script src="study.js"></script>
+<dialog id="cinema"><button class="icon x" aria-label="Close film" data-icon="close"></button><video aria-label="The Unforgetting Bloom" controls playsinline preload="none" poster="dawn.jpg" src="bloom.mp4"></video>
+<button type="button" id="begin" aria-label="Play The Unforgetting Bloom" hidden><span class="glass"><span data-icon="play"></span></span><span>Play film &nbsp; · &nbsp; 1:12</span></button>
+<section id="curtain" hidden>
+ <div class="choice">
+  <h2>One rose, <i>two futures</i></h2>
+  <div class="branch">
+    <button data-cut="keep"><span data-icon="play"></span>Keep the petal</button>
+    <button data-cut="release"><span data-icon="play"></span>Let it fall</button>
+  </div>
+  <div class="continue">
+    <button data-study="edit">Edit this rose</button>
+    <button data-study="orbit">Orbit the lilies</button>
+    <button data-study="room">Explore the garden</button>
+    <button data-cut="bloom">Replay film</button>
+  </div>
+ </div>
+</section></dialog>
+<script src="tracks.js"></script><script src="garden.js?v=film3"></script><script src="detail.js"></script><script src="study.js?v=film3"></script>
+<script src="screening.js?v=film3"></script>
 </body></html>

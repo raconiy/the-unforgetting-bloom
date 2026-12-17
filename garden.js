@@ -64,8 +64,6 @@ function fullscreen(){
 }
 $('#expand').onclick=fullscreen;
 $('#about').onclick=()=>{pause();$('#details').showModal()};
-$('.filmstart').onclick=()=>{$('#cinema').showModal();const vid=$('#cinema video');vid.currentTime=0;vid.play().catch(()=>{})};
-$('#cinema').onclose=()=>$('#cinema video').pause();
 $$('dialog').forEach(d=>{
   d.querySelector('.x').onclick=()=>d.close();
   d.addEventListener('click',e=>{if(e.target===d&&e.clientX>=0){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
