@@ -14,11 +14,11 @@
     curtain.hidden = true;
     movie.controls = playNow;
     begin.hidden = playNow;
-    const videoFile = cut + '.mp4?v=valley2';
+    const videoFile = cut + '.mp4?v=garden3';
     box.classList.remove('playing');
     box.classList.toggle('waking',cut === 'bloom');
     movie.preload = 'auto';
-    movie.poster = cut === 'bloom' ? 'dawn.jpg?v=valley2' : '';
+    movie.poster = cut === 'bloom' ? 'dawn.jpg?v=garden3' : '';
     if (movie.getAttribute('src') !== videoFile) {
       movie.setAttribute('src', videoFile);
       movie.setAttribute('aria-label', {bloom:'The Unforgetting Bloom', keep:'Keep the petal',release:'Let it fall'}[cut]);
