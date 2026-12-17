@@ -4,9 +4,9 @@
 
 ## Film
 
-Flowers open in sequence across a water garden. From 5.68 to 14.43 seconds, the camera completes one orbit of the garden. It then moves in on a pink rose. At 20 seconds, a petal begins to detach and drifts down to the water.
+Flowers open in succession. From 5.68 to 14.43 seconds, the camera circles the entire water garden while the flowers stay rooted in place. It then approaches a pink rose. At 20 seconds, a petal comes loose and drifts down to the water.
 
-The 50-second film combines separate growth and orbit sequences for a crocus, lilies, a dahlia and a pink rose. We composited these model outputs in 3D. The surrounding plants, distant landscape, water and flight of the textured petal are visual effects.
+For this 50-second film, we rendered a crocus, lilies, a dahlia and a pink rose separately with our model, each from multiple viewpoints. We composited the flower sequences, surrounding vegetation and water in a shared 3D scene. The falling rose petal is a visual effect.
 
 After the film, **Keep the petal** and **Let it fall** replay seconds 14–30 with two outcomes. Each branch lasts 16 seconds.
 
