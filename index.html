@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0b">
+<title>The Unforgetting Bloom · Interactive Flower Animation</title>
+<link rel="stylesheet" href="design.css">
+<link rel="icon" href="flower.svg">
+</head>
+<body>
+<header>
+  <button class="brand" aria-label="Garden" data-scene="garden"><img width="42" height="42" src="flower.svg"><span>Bloom</span></button>
+  <nav aria-label="Scenes" id="navigation"></nav>
+  <div class="tools">
+    <button class="icon" id="about" aria-label="About the demo" title="About the demo" data-icon="info"></button>
+    <button class="icon" id="expand" aria-label="Full screen" title="Full screen (F)" data-icon="expand"></button>
+  </div>
+</header>
+<main id="garden">
+  <div id="painting"><div id="bed"></div><div id="light"></div><div id="pins"></div></div>
+  <div class="intro">
+    <div class="eyebrow"><b></b> Interactive flower animation</div>
+    <h1>The Unforgetting<br><i>Bloom</i></h1>
+    <p>Grow, turn, and edit a flower. Return to the same petals as they unfold.</p>
+    <div class="actions">
+      <button id="enter" class="cta">Explore the garden <span data-icon="arrow"></span></button>
+      <button class="filmstart"><span data-icon="play"></span> Watch the tour</button>
+    </div>
+  </div>
+  <footer class="gardenfoot">
+    <div class="byline">Tissue-anchored memory</div>
+    <button id="material" role="switch" aria-checked="false"><span data-icon="cube"></span> Show 3D proxies <span class="toggle"></span></button>
+  </footer>
+</main>
+<main id="study" hidden>
+  <div class="sectiontitle">
+    <div class="chapter"><span id="numeral"></span><h2 id="title"></h2></div>
+    <div id="chooser"></div>
+  </div>
+  <div class="stage" id="stage">
+    <div id="panels"></div>
+    <div id="notice" hidden></div>
+  </div>
+  <div class="controls">
+    <div class="explain"><div id="message" aria-live="polite"></div><div id="switches"></div></div>
+    <div class="transport">
+      <button class="icon" id="reset" aria-label="Restart" data-icon="undo" title="Restart"></button>
+      <button id="go" aria-label="Play" data-icon="play"></button>
+      <div class="scrub">
+        <div id="dashes"></div>
+        <input aria-label="Frame" id="seek" type="range" min="0" max="160" step="1" value="0">
+        <div id="ticks"></div>
+      </div>
+      <div id="counter"></div>
+      <button id="speed" title="Playback speed">1×</button>
+    </div>
+  </div>
+</main>
+<dialog id="details">
+  <button class="icon x" aria-label="Close" data-icon="close"></button>
+  <div class="eyebrow">About this work</div>
+  <h2>The Unforgetting <i>Bloom</i></h2>
+  <p>As a flower grows, its surface moves through space. We store appearance on the moving tissue and retrieve it at the organ’s current stage of growth.</p>
+  <p>Choose a flower or an intervention to explore precomputed paths. Each clip pairs a shaded 3D proxy with a full-model rendering. The controls select and scrub recorded branches. Playback speed is independent of inference time.</p>
+  <p>The opening garden is an arrangement of individual renders. The life cycles use authored geometry, changing appearance cues and tissue pigmentation. The other studies isolate growth, motion and editing.</p>
+  <div class="keys"><span><kbd>Space</kbd> Play</span><span><kbd>←</kbd><kbd>→</kbd> Step</span><span><kbd>F</kbd> Full screen</span><span><kbd>Esc</kbd> Back</span></div>
+</dialog>
+<dialog id="cinema"><button class="icon x" aria-label="Close film" data-icon="close"></button><video controls playsinline preload="none" src="tour.mp4"></video></dialog>
+<script src="tracks.js"></script><script src="garden.js"></script><script src="detail.js"></script><script src="study.js"></script>
+</body></html>
