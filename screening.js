@@ -14,7 +14,11 @@
     curtain.hidden = true;
     movie.controls = playNow;
     begin.hidden = playNow;
-    const videoFile = cut + '.mp4';
+    const videoFile = cut + '.mp4?v=iris1';
+    box.classList.remove('playing');
+    box.classList.toggle('waking',cut === 'bloom');
+    movie.preload = 'auto';
+    movie.poster = cut === 'bloom' ? 'dawn.jpg?v=iris1' : '';
     if (movie.getAttribute('src') !== videoFile) {
       movie.setAttribute('src', videoFile);
       movie.setAttribute('aria-label', {bloom:'The Unforgetting Bloom', keep:'Keep the petal',release:'Let it fall'}[cut]);
@@ -23,7 +27,7 @@
     if (movie.readyState !== 0) movie.currentTime = 0;
     (playNow ? movie : begin).focus({preventScroll:true});
     wake();
-    if (playNow) movie.play().catch(() => wake());
+    if (playNow) movie.play().catch(() => {begin.hidden=false;wake()});
   }
   $('.filmstart').onclick = () => screen();
   box.onclose = () => {
@@ -32,7 +36,7 @@
   };
   for (const name of ['pointermove','pointerdown','keydown','focusin']) box.addEventListener(name, wake);
   movie.onpause = wake;
-  movie.onplaying = () => {begin.hidden=true;movie.controls=true;wake()};
+  movie.onplaying = () => {box.classList.add('playing');begin.hidden=true;movie.controls=true;wake()};
   begin.onclick = () => {
     begin.hidden = true;
     movie.controls = true;
@@ -41,6 +45,7 @@
   movie.onended = () => {
     if (document.fullscreenElement === movie) document.exitFullscreen().catch(() => {});
     movie.controls = false;
+    box.classList.remove('waking','playing');
     box.classList.add('closed');
     curtain.hidden = false;
     wake();
