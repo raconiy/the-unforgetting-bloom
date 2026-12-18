@@ -2,92 +2,108 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0c0b">
-<meta name="description" content="A 50-second film and interactive studies of flower growth, changing viewpoints and petal removal.">
-<meta property="og:image" content="https://raconiy.github.io/the-unforgetting-bloom/dawn.jpg?v=roses6">
-<meta property="og:title" content="The Unforgetting Bloom">
-<title>The Unforgetting Bloom · Interactive Flower Animation</title>
-<link rel="stylesheet" href="design.css?v=roses6">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1814">
+<meta name="description" content="The Unforgetting Bloom. Explore how a generated flower keeps its visual identity as it grows, turns, and returns to a familiar pose.">
+<link rel="canonical" href="https://raconiy.github.io/the-unforgetting-bloom/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Unforgetting Bloom">
+<meta property="og:url" content="https://raconiy.github.io/the-unforgetting-bloom/">
+<meta property="og:title" content="The Unforgetting Bloom · Westlake University">
+<meta property="og:description" content="Time can be reversed. A flower remembers. Watch Remembrance and explore the many futures of a single rose.">
+<meta property="og:image" content="https://raconiy.github.io/the-unforgetting-bloom/stills/remembrance.jpg">
+<meta property="og:image:alt" content="Lilies and roses in a water garden at dusk.">
+<meta name="twitter:card" content="summary_large_image">
+<title>The Unforgetting Bloom — Westlake University</title>
 <link rel="icon" href="flower.svg">
+<link rel="stylesheet" href="remembrance.css?v=remembrance1">
+<script defer src="remembrance.js?v=remembrance1"></script>
 </head>
 <body>
-<header>
-  <button class="brand" aria-label="Garden" data-scene="garden"><img width="42" height="42" src="flower.svg"><span>Bloom</span></button>
-  <nav aria-label="Scenes" id="navigation"></nav>
-  <div class="tools">
-    <button class="icon" id="about" aria-label="About the demo" title="About the demo" data-icon="info"></button>
-    <button class="icon" id="expand" aria-label="Full screen" title="Full screen (F)" data-icon="expand"></button>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="r" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M4 20 20 4M7 4h13v13"/></symbol>
+<symbol id="tri" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" stroke-linejoin="round" fill="currentColor"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16" stroke-width="3"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5v10M12 12l9-5M7.5 4.5l9 5v10"/></symbol>
+<symbol id="drag" viewBox="0 0 24 24"><path d="M8 8 4 12l4 4m8-8 4 4-4 4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<main>
+<section id="garden" aria-label="The garden">
+  <div class="mist"></div>
+  <div id="florals" aria-hidden="true"></div>
+  <div class="lowlight"></div>
+  <header>
+    <a class="imprint" href="#garden"><img src="flower.svg" alt="">Westlake University</a>
+    <nav aria-label="Main">
+      <a href="#revisit">Revisit</a><a href="#futures">Many futures</a>
+      <a href="prologue.html" class="prologue" lang="zh-CN">中文序</a>
+      <a class="library" href="original.html">All studies <svg><use href="#up"/></svg></a>
+    </nav>
+  </header>
+  <div class="cover">
+    <p class="eyebrow"><i></i> Interactive flower animation</p>
+    <h1>The Unforgetting<br><em>Bloom</em></h1>
+    <p class="line">Time can be reversed. <em>A flower remembers.</em></p>
+    <div class="ctas"><button id="screen"><span class="circle"><svg><use href="#tri"/></svg></span>Watch the film <small>01:12</small></button>
+    <a href="#revisit">Explore <svg class="south"><use href="#r"/></svg></a></div>
   </div>
-</header>
-<main id="garden">
-  <div id="painting"><div id="bed"></div><div id="light"></div><div id="pins"></div></div>
-  <div class="intro">
-    <div class="eyebrow"><b></b> Interactive flower animation</div>
-    <h1>The Unforgetting<br><i>Bloom</i></h1>
-    <p>Grow, turn, and edit a flower. Return to the same petals as they unfold.</p>
-    <div class="actions">
-      <button class="filmstart cta"><span data-icon="play"></span> Watch the film</button>
-      <button id="enter">Explore the garden <span data-icon="arrow"></span></button>
-    </div>
+  <button id="lens" aria-label="Drag to inspect the 3D proxy. Use arrow keys to move or press Enter to show all geometry." title="Drag across a flower or click to reveal the garden in 3D">
+   <span class="ticks"></span>
+   <span class="loupeLabel"><svg><use href="#cube"/></svg> 3D proxy</span>
+  </button>
+  <div class="coverFoot">
+    <div class="plate"><button id="before" aria-label="Previous arrangement"><svg class="west"><use href="#r"/></svg></button>
+    <span id="plateName" aria-live="polite"></span>
+    <button id="after" aria-label="Next arrangement"><svg><use href="#r"/></svg></button></div>
+    <div class="lensBar"><span id="hint">Drag the lens across the garden</span><button id="switch" aria-pressed="false"><svg><use href="#cube"/></svg><span>Show all proxies</span></button></div>
   </div>
-  <footer class="gardenfoot">
-    <div class="byline">Tissue-anchored memory</div>
-    <button id="material" role="switch" aria-checked="false"><span data-icon="cube"></span> Show 3D proxies <span class="toggle"></span></button>
-  </footer>
+</section>
+<section id="revisit" class="chapter">
+  <div class="head">
+    <div><p class="eyebrow"><i></i> 01 &nbsp; / &nbsp; Revisit</p><h2>Back to the <em>same bloom.</em></h2></div>
+    <p>The flowers turn away, open, and turn back. Rewind their growth and look for the folds of the apricot rose. Each petal carries a memory of its appearance at different stages of growth.</p>
+  </div>
+  <div class="stage" id="panorama">
+    <div class="still"><img src="stills/room.jpg" loading="lazy" alt="Generated garden"><canvas width="1920" height="856"></canvas></div>
+    <div class="still under"><img src="stills/room-p.jpg" loading="lazy" alt="Matching 3D proxies"><canvas width="1920" height="856"></canvas></div>
+    <div class="labels"><button data-split="100">3D proxies</button><button data-split="0">Generated flowers</button></div>
+    <span class="wire"><b><svg><use href="#drag"/></svg></b></span>
+    <input type="range" id="sweep" min="0" max="100" value="32" aria-label="Reveal the 3D proxies">
+  </div>
+  <div id="time" class="transport"></div>
+  <div class="foot"><p>Drag the divider to reveal the 3D proxies. The timeline plays precomputed flower sequences assembled into a garden.</p>
+  <button id="compare" aria-pressed="false">Compare first and last views <svg><use href="#r"/></svg></button></div>
+  <div class="pair" id="match" hidden>
+    <figure><img loading="lazy" src="stills/first.jpg" alt="Garden at the first visit"><figcaption>First visit <span>Frame 032</span></figcaption></figure>
+    <figure><img loading="lazy" src="stills/return.jpg" alt="Garden after rewinding growth"><figcaption>Revisit <span>Frame 160</span></figcaption></figure>
+  </div>
+</section>
+<section id="futures" class="chapter">
+  <div class="head">
+    <div><p class="eyebrow"><i></i> 02 &nbsp; / &nbsp; Branches</p><h2>One flower, <em>many futures.</em></h2></div>
+    <p>Four paths begin with one rose. The first three reach the same pose in different ways. On the fourth, an outer petal is removed before the rose opens.</p>
+  </div>
+  <div id="choices">
+    <div class="tabs"><button aria-pressed="true" data-view="both">Both</button><button aria-pressed="false" data-view="p">3D proxies</button><button aria-pressed="false" data-view="g">Generated flowers</button></div>
+    <a href="original.html#rose">Try the petal edit <svg><use href="#up"/></svg></a>
+  </div>
+  <div id="branches" data-view="both"></div>
+  <div id="branchTime" class="transport"></div>
+  <div class="foot"><p id="branchNote">Each path pairs a 3D proxy with the flower it controls. These are precomputed sequences.</p>
+  <a href="original.html#lily">Orbit the lilies <svg><use href="#up"/></svg></a></div>
+</section>
+<section class="coda">
+  <div><img src="flower.svg" alt="">
+  <blockquote>“Only through time <em>time is conquered.</em>”</blockquote>
+  <a href="https://tseliot.com/the-eliot-hale-letters/letters/l411#:~:text=Only%20through%20time%20time%20is%20conquered" target="_blank" rel="noopener">T. S. Eliot &nbsp; / &nbsp; Burnt Norton, II <svg><use href="#up"/></svg></a></div>
+  <footer><span>The Unforgetting Bloom</span><a href="original.html">Original garden <svg><use href="#up"/></svg></a><a href="#garden">Back to top <svg class="north"><use href="#r"/></svg></a></footer>
+</section>
 </main>
-<main id="study" hidden>
-  <div class="sectiontitle">
-    <div class="chapter"><span id="numeral"></span><h2 id="title"></h2></div>
-    <div id="chooser"></div>
-  </div>
-  <div class="stage" id="stage">
-    <div id="panels"></div>
-    <div id="notice" hidden></div>
-  </div>
-  <div class="controls">
-    <div class="explain"><div id="message" aria-live="polite"></div><div id="switches"></div></div>
-    <div class="transport">
-      <button class="icon" id="reset" aria-label="Restart" data-icon="undo" title="Restart"></button>
-      <button id="go" aria-label="Play" data-icon="play"></button>
-      <div class="scrub">
-        <div id="dashes"></div>
-        <input aria-label="Frame" id="seek" type="range" min="0" max="160" step="1" value="0">
-        <div id="ticks"></div>
-      </div>
-      <div id="counter"></div>
-      <button id="speed" title="Playback speed">1×</button>
-    </div>
-  </div>
-</main>
-<dialog id="details">
-  <button class="icon x" aria-label="Close" data-icon="close"></button>
-  <div class="eyebrow">About this work</div>
-  <h2>The Unforgetting <i>Bloom</i></h2>
-  <p>As a flower grows, its surface moves through space. We store appearance on the moving tissue and retrieve it at the organ’s current stage of growth.</p>
-  <p>Choose a flower or an intervention to explore precomputed paths. Each clip pairs a shaded 3D proxy with a full-model rendering. The controls select and scrub recorded branches. Playback speed is independent of inference time.</p>
-  <p>The life cycle studies use authored geometry, appearance cues and tissue pigmentation.</p>
-  <p>The camera circles a water garden and settles on one of five roses. The rose briefly reveals its blue 3D proxy. The same mesh lines follow the outer petal as it comes free. Both return to their rendered appearance as the petal falls. We composited multiview flower renders in a shared garden and animated the descent. After the film, choose <b>Explore rose edits</b> to compare the proxy and model output on a different rose.</p>
-  <div class="keys"><span><kbd>Space</kbd> Play</span><span><kbd>←</kbd><kbd>→</kbd> Step</span><span><kbd>F</kbd> Full screen</span><span><kbd>Esc</kbd> Back</span></div>
+<dialog id="cinema" aria-label="The Unforgetting Bloom film">
+  <div class="cinemaBar"><span>The Unforgetting Bloom</span><button id="dismiss" aria-label="Close film"><svg><use href="#close"/></svg></button></div>
+  <video controls playsinline preload="none" poster="stills/remembrance.jpg" src="remembrance.mp4"></video>
+  <div class="cinemaLinks"><p>Composited garden · 00:41–00:53 shows a scripted edit with WebGL and a lightweight preview network.</p><a href="original.html#rose">Explore the edit <svg><use href="#up"/></svg></a></div>
 </dialog>
-<dialog id="cinema"><button class="icon x" aria-label="Close film" data-icon="close"></button><video aria-label="The Unforgetting Bloom" controls playsinline preload="none" poster="dawn.jpg?v=roses6" src="bloom.mp4?v=frost8"></video>
-<button type="button" id="begin" aria-label="Play The Unforgetting Bloom" hidden><span class="glass"><span data-icon="play"></span></span><span>Play film &nbsp; · &nbsp; 0:50</span></button>
-<div id="veil" aria-hidden="true"></div>
-<section id="curtain" hidden>
- <div class="choice">
-  <h2>One rose, <i>two futures</i></h2>
-  <div class="branch">
-    <button data-cut="keep"><span data-icon="play"></span>Keep the petal</button>
-    <button data-cut="release"><span data-icon="play"></span>Let it fall</button>
-  </div>
-  <div class="continue">
-    <button data-study="edit">Explore rose edits</button>
-    <button data-study="orbit">Orbit the lilies</button>
-    <button data-study="room">Explore the garden</button>
-    <button data-cut="bloom">Replay film</button>
-  </div>
- </div>
-</section></dialog>
-<script src="tracks.js"></script><script src="garden.js?v=roses6"></script><script src="detail.js"></script><script src="study.js?v=roses6"></script>
-<script src="screening.js?v=frost8"></script>
 </body></html>

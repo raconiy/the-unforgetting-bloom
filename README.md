@@ -1,21 +1,34 @@
 # The Unforgetting Bloom
 
-[Watch the film](https://raconiy.github.io/the-unforgetting-bloom/#film) · [Explore the garden](https://raconiy.github.io/the-unforgetting-bloom/)
+*Persistent Visual Identity in Generative Animation* · Westlake University
 
-## Film
+[Watch the film](https://raconiy.github.io/the-unforgetting-bloom/#film) · [Explore the garden](https://raconiy.github.io/the-unforgetting-bloom/) · [中文序 · 如果那天，春天可以重来](https://raconiy.github.io/the-unforgetting-bloom/prologue.html)
 
-Flowers open in succession. From 5.68 to 14.43 seconds, the camera circles the entire water garden while the flowers stay rooted in place. The camera moves in on a pale pink rose surrounded by four other roses. At 20 seconds, its lower outer petal comes loose. The rose and its outer petal briefly appear as blue meshes. The grid stays on the petal as it separates, then fades as the petal begins to fall. The garden, camera and light remain continuous.
+[![Remembrance, a short film set in a water garden](stills/remembrance.jpg)](https://raconiy.github.io/the-unforgetting-bloom/#film)
 
-For this 50-second film, we rendered a crocus, lilies, a dahlia and five roses separately with our model, each from multiple viewpoints. We composited the flower sequences, surrounding vegetation and water in a shared 3D scene. The model renders the flower with and without the selected petal. We used the petal’s appearance on the flower to texture a 3D surface and animated its descent to the water.
+*Time can be reversed. A flower remembers.*
 
-After the film, **Keep the petal** and **Let it fall** replay seconds 14–30 with two outcomes. Each branch lasts 16 seconds.
+A procedural flower can open, turn away, and return to an earlier stage. When it opens again, the markings inside its petals should still belong to the same flower. **Tissue-anchored memory** stores generated appearance at material points on the moving surface, indexed by each organ’s developmental age. Growth can run backward while the record of what has been seen continues to grow.
 
-## Original score
+## Explore the work
 
-*A Petal on the Air* is a chamber piece in 6/8 for piano, harp, flute and strings. The piano returns to its opening phrase as the camera returns to the rose. The two endings share six seconds of music before the petal edit. The score uses instruments from [Versilian Studios Chamber Orchestra, Community Edition](https://github.com/sgossner/VSCO-2-CE), released under [CC0](https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE).
+- [A garden in two layers](https://raconiy.github.io/the-unforgetting-bloom/). Drag the lens over a flower to reveal the underlying 3D proxy. Use the arrows to change arrangements.
+- [Revisit](https://raconiy.github.io/the-unforgetting-bloom/#revisit). Follow the flowers as they open out of sight. Compare frames 32 and 160, when the growth stage and viewpoint coincide.
+- [One flower, many futures](https://raconiy.github.io/the-unforgetting-bloom/#futures). Let a rose grow first, turn first, or reopen after a rewind. The fourth path removes an outer petal before growth continues.
+- [Edit the rose](https://raconiy.github.io/the-unforgetting-bloom/original.html#rose) or [orbit the lilies](https://raconiy.github.io/the-unforgetting-bloom/original.html#lily) in the original studies.
 
-## Interactive studies
+The studies pair precomputed renderings with the corresponding proxy at each frame. The garden combines individual plant sequences. Playback speed is independent of diffusion inference time.
 
-[Explore rose edits](https://raconiy.github.io/the-unforgetting-bloom/#rose) or [orbit the lilies](https://raconiy.github.io/the-unforgetting-bloom/#lily) to compare shaded 3D proxies with full-model renders. The editing study uses a different rose from the one in the film. The controls select precomputed sequences. Playback speed is independent of inference time.
+## Remembrance
 
-Open `index.html` in a desktop browser. In the studies, press Space to play or pause, the arrow keys to step through frames and F for full screen. Font licenses are in `fonts/`.
+A 72-second short film, 1920 × 804 at 24 fps. A petal rises from the water. A lily closes to a bud and opens again. As the camera lifts, the garden takes the shape of a rose.
+
+The film opens with a reversed shot and uses a composited garden. From 00:41 to 00:53, a scripted pointer drives a recorded editing session at capture speed. Color comes from a browser material control. WebGL displays the moving petal and a separate lightweight network previews the edited rose at a fixed stage of growth.
+
+The original score for piano, flute, harp and strings uses [Versilian Studios Chamber Orchestra, Community Edition](https://github.com/sgossner/VSCO-2-CE) instruments ([CC0](https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE)). The epigraphs are from Louise Glück’s [*The Wild Iris*](https://www.stereoma-sa.gr/en/p/poetry/the-wild-iris/) and T. S. Eliot’s [*Burnt Norton*, II](https://tseliot.com/the-eliot-hale-letters/letters/l411). The [Chinese prologue](PROLOGUE.zh-CN.md) draws on chapter IX of Antoine de Saint-Exupéry’s *The Little Prince*.
+
+## Original edition
+
+[The original garden](https://raconiy.github.io/the-unforgetting-bloom/original.html) preserves the [50-second film](https://raconiy.github.io/the-unforgetting-bloom/original.html#film), its score *A Petal on the Air*, and both endings. [Read the original production notes](ORIGINAL.md).
+
+This repository contains the project site, films, and interactive studies. To run locally, serve the repository root with a static HTTP server that supports byte ranges. Font licenses are in [fonts](fonts/).
