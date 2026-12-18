@@ -2,7 +2,7 @@
 
 *Persistent Visual Identity in Generative Animation* · Westlake University
 
-[Watch the film](https://raconiy.github.io/the-unforgetting-bloom/#film) · [Explore the garden](https://raconiy.github.io/the-unforgetting-bloom/) · [中文序 · 如果那天，春天可以重来](https://raconiy.github.io/the-unforgetting-bloom/prologue.html)
+[Open the flower studio](https://raconiy.github.io/the-unforgetting-bloom/#studio) · [Watch the film](https://raconiy.github.io/the-unforgetting-bloom/#film) · [Explore the garden](https://raconiy.github.io/the-unforgetting-bloom/) · [中文序 · 如果那天，春天可以重来](https://raconiy.github.io/the-unforgetting-bloom/prologue.html)
 
 [![Remembrance, a short film set in a water garden](stills/remembrance.jpg)](https://raconiy.github.io/the-unforgetting-bloom/#film)
 
@@ -10,11 +10,16 @@
 
 A procedural flower can open, turn away, and return to an earlier stage. When it opens again, the markings inside its petals should still belong to the same flower. **Tissue-anchored memory** stores generated appearance at material points on the moving surface, indexed by each organ’s developmental age. Growth can run backward while the record of what has been seen continues to grow.
 
+## Flower studio
+
+[Pick a flower](https://raconiy.github.io/the-unforgetting-bloom/#studio), change its color, and pluck a leaf or a petal. Turn the flower to inspect the edit, switch to its 3D proxy, or undo the change.
+
+Choose the blush rose from the film, a dahlia, a golden rose, a crocus, or a speckled lily. Each flower keeps its own edits as you move through the garden.
+
 ## Explore the work
 
 - [A garden in two layers](https://raconiy.github.io/the-unforgetting-bloom/). Drag the lens over a flower to reveal the underlying 3D proxy. Use the arrows to change arrangements.
 - [Revisit](https://raconiy.github.io/the-unforgetting-bloom/#revisit). Follow the flowers as they open out of sight. Compare frames 32 and 160, when the growth stage and viewpoint coincide.
-- [One flower, many futures](https://raconiy.github.io/the-unforgetting-bloom/#futures). Let a rose grow first, turn first, or reopen after a rewind. The fourth path removes an outer petal before growth continues.
 - [Edit the rose](https://raconiy.github.io/the-unforgetting-bloom/original.html#rose) or [orbit the lilies](https://raconiy.github.io/the-unforgetting-bloom/original.html#lily) in the original studies.
 
 The studies pair precomputed renderings with the corresponding proxy at each frame. The garden combines individual plant sequences. Playback speed is independent of diffusion inference time.

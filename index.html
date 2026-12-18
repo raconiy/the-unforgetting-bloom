@@ -10,14 +10,16 @@
 <meta property="og:site_name" content="The Unforgetting Bloom">
 <meta property="og:url" content="https://raconiy.github.io/the-unforgetting-bloom/">
 <meta property="og:title" content="The Unforgetting Bloom · Westlake University">
-<meta property="og:description" content="Time can be reversed. A flower remembers. Watch Remembrance and explore the many futures of a single rose.">
+<meta property="og:description" content="Time can be reversed. A flower remembers. Watch Remembrance and edit the flowers in the garden.">
 <meta property="og:image" content="https://raconiy.github.io/the-unforgetting-bloom/stills/remembrance.jpg">
 <meta property="og:image:alt" content="Lilies and roses in a water garden at dusk.">
 <meta name="twitter:card" content="summary_large_image">
 <title>The Unforgetting Bloom — Westlake University</title>
 <link rel="icon" href="flower.svg">
-<link rel="stylesheet" href="remembrance.css?v=remembrance1">
-<script defer src="remembrance.js?v=remembrance2"></script>
+<link rel="stylesheet" href="remembrance.css?v=garden3">
+<script defer src="remembrance.js?v=garden3"></script>
+<link rel="stylesheet" href="studio.css?v=1">
+<script type="module" src="studio.js?v=1"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -37,7 +39,7 @@
   <header>
     <a class="imprint" href="#garden"><img src="flower.svg" alt="">Westlake University</a>
     <nav aria-label="Main">
-      <a href="#revisit">Revisit</a><a href="#futures">Many futures</a>
+      <a href="#revisit">Revisit</a><a href="#studio">Studio</a>
       <a href="prologue.html" class="prologue" lang="zh-CN">中文序</a>
       <a class="library" href="original.html">All studies <svg><use href="#up"/></svg></a>
     </nav>
@@ -80,19 +82,50 @@
     <figure><img loading="lazy" src="stills/return.jpg" alt="Garden after rewinding growth"><figcaption>Revisit <span>Frame 160</span></figcaption></figure>
   </div>
 </section>
-<section id="futures" class="chapter">
-  <div class="head">
-    <div><p class="eyebrow"><i></i> 02 &nbsp; / &nbsp; Branches</p><h2>One flower, <em>many futures.</em></h2></div>
-    <p>Four paths begin with one rose. The first three reach the same pose in different ways. On the fourth, an outer petal is removed before the rose opens.</p>
+<section id="studio" aria-label="Interactive flower studio">
+  <div class="workbench">
+    <div class="specimen">
+      <div class="glass">
+        <div class="botanical">
+          <canvas width="640" height="480" id="bloom" aria-label="Drag horizontally to turn the view. Tap a highlighted leaf or petal to pluck it."></canvas>
+          <canvas width="640" height="480" id="tissue" aria-hidden="true"></canvas>
+          <canvas width="640" height="480" id="fall" aria-hidden="true"></canvas>
+        </div>
+        <div class="modes" role="group" aria-label="Appearance">
+          <button aria-pressed="true" id="natural">Flower</button>
+          <button aria-pressed="false" id="geometry"><svg aria-hidden="true"><use href="#cube"/></svg>3D proxy</button>
+        </div>
+        <button id="magnify" aria-label="Zoom in" aria-pressed="false" title="Zoom in"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M6.5 10h7"/><path class="plus" d="M10 6.5v7"/></svg></button>
+        <span id="busy" role="status">Opening the garden…</span>
+        <button id="retryBloom" hidden>Try again</button>
+      </div>
+      <div class="orbit">
+        <button id="turnLeft" aria-label="Turn left"><svg class="west"><use href="#r"/></svg></button>
+        <input id="turn" aria-label="Camera angle" type="range" min="-10" max="10" value="0" step="1">
+        <button id="turnRight" aria-label="Turn right"><svg><use href="#r"/></svg></button>
+        <button id="straight" title="Return to the first view" aria-label="Return to the first view">0°</button>
+      </div>
+    </div>
+    <div class="instruments">
+      <p class="eyebrow"><i></i> 02 &nbsp; / &nbsp; Interactive studio</p>
+      <h2 id="botanicalName" aria-live="polite">Blush <em>rose</em></h2>
+      <div id="varieties" role="group" aria-label="Choose a flower"></div>
+      <div class="tones">
+        <div class="toneName"><span>Petal color</span><span id="shadeName">Original</span></div>
+        <div id="pigments" role="group" aria-label="Petal color"></div>
+      </div>
+      <div class="picks">
+        <button id="leaf"><svg viewBox="0 0 24 24"><path d="M5 19C0 8 12 6 21 3c0 11-4 19-16 16m-2 3c3-6 7-8 12-12"/></svg><span>Pluck leaf</span></button>
+        <button id="petal"><svg viewBox="0 0 24 24"><path d="M6 19C4 12 0 5 7 3c2-.6 4 .2 6 1 6-.5 10 5 7 9-3 4-8 5-14 6ZM4 22l9-12"/></svg><span>Pluck petal</span></button>
+      </div>
+      <p class="instruction" id="directions">Drag to turn the flower. Tap a marked leaf or petal to pluck it.</p>
+      <div class="restore">
+        <button id="undoEdit" disabled><svg viewBox="0 0 24 24"><path d="m8 4-6 6 6 6M3 10h12a6 6 0 1 1 0 12h-3"/></svg>Undo</button>
+        <button id="restoreBloom" disabled><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.8 7.5M3 4v7h7"/></svg>Reset</button>
+      </div>
+      <span class="spoken" role="status" id="flowerStatus"></span>
+    </div>
   </div>
-  <div id="choices">
-    <div class="tabs"><button aria-pressed="true" data-view="both">Both</button><button aria-pressed="false" data-view="p">3D proxies</button><button aria-pressed="false" data-view="g">Generated flowers</button></div>
-    <a href="original.html#rose">Try the petal edit <svg><use href="#up"/></svg></a>
-  </div>
-  <div id="branches" data-view="both"></div>
-  <div id="branchTime" class="transport"></div>
-  <div class="foot"><p id="branchNote">Each path pairs a 3D proxy with the flower it controls. These are precomputed sequences.</p>
-  <a href="original.html#lily">Orbit the lilies <svg><use href="#up"/></svg></a></div>
 </section>
 <section class="coda">
   <div><img src="flower.svg" alt="">
@@ -104,6 +137,6 @@
 <dialog id="cinema" aria-label="The Unforgetting Bloom film">
   <div class="cinemaBar"><span>The Unforgetting Bloom</span><button id="dismiss" aria-label="Close film"><svg><use href="#close"/></svg></button></div>
   <video controls playsinline preload="none" poster="stills/remembrance.jpg" src="remembrance.mp4"></video>
-  <div class="cinemaLinks"><p>Composited garden · 00:41–00:53 shows a scripted edit with WebGL and a lightweight preview network.</p><a href="original.html#rose">Explore the edit <svg><use href="#up"/></svg></a></div>
+  <div class="cinemaLinks"><p>Composited garden · 00:41–00:53 shows a scripted edit with WebGL and a lightweight preview network.</p><a href="#studio">Explore the edit <svg><use href="#up"/></svg></a></div>
 </dialog>
 </body></html>

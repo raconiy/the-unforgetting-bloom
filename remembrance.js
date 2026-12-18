@@ -105,24 +105,6 @@ $('#compare').onclick=()=>{
  c.innerHTML=(box.hidden?'Compare first and last views':'Close comparison')+icon(box.hidden?'r':'close');
  if(!box.hidden){pauseAll();box.scrollIntoView({block:'nearest'})}
 };
-const labels=['Grow, then turn','Turn, then grow','Rewind and reopen','Remove a petal, then grow'];
-const branchPaths=['edit/A','edit/B','rewind/rose','edit/D'];
-const paired=[];
-branchPaths.forEach((p,i)=>{
- const fig=document.createElement('figure');
- for(const geom of [true,false]){
-  const stem=p+(geom?'-proxy':'');
-  fig.insertAdjacentHTML('beforeend','<div class="frame '+(geom?'p':'g')+'"><img loading="lazy" src="stills/'+stem.split('/')[1]+'.jpg" alt="'+(geom?'Proxy':'Generated result')+'"><canvas width="832" height="480"></canvas></div>');
-  paired.push([stem,fig.lastChild.querySelector('canvas')]);
- }
- fig.insertAdjacentHTML('beforeend','<figcaption><em>'+'ABCD'[i]+'</em>'+labels[i]+'</figcaption>');
- $('#branches').append(fig);
-});
-$$('.tabs button').forEach(b=>b.onclick=()=>{
- $('#branches').dataset.view=b.dataset.view;
- $('#branchNote').textContent=({p:'Each proxy follows a different sequence of controls.',g:'All four paths begin with the same rose.',both:'Each path pairs a 3D proxy with the flower it controls.'})[b.dataset.view]+' These are precomputed sequences.';
- $$('.tabs button').forEach(t=>t.setAttribute('aria-pressed',t===b));
-});
 // Present only complete, synchronized sets of frames, even while scrubbing.
 const players=[];
 function pauseAll(){players.forEach(p=>p.pause())}
@@ -229,7 +211,6 @@ function transport(root,pairs,steps,offset,stage){
  new IntersectionObserver(([e])=>{if(!e.isIntersecting)pause()}).observe(stage);
 }
 transport($('#time'),[['room/plate',$('.still canvas')],['room/plate-proxy',$('.under canvas')]],['First visit','Far side','Full bloom','Front view','Revisit'],32,pano);
-transport($('#branchTime'),paired,['Bud','Branch','Diverge','Rewind C','Final pose'],0,$('#branches'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAll()});
 const cinema=$('#cinema'),film=$('video',cinema),filmSource=film.getAttribute('src');
 let resumeAt=0,autoMuted=false;
@@ -255,6 +236,10 @@ cinema.onclose=()=>{
 };
 function openSharedStudy(){
  const hash=location.hash;
+ if(hash==='#futures'){
+  history.replaceState(history.state,'','#studio');
+  $('#studio').scrollIntoView();
+ }
  if(hash==='#rose'||hash==='#lily'){
   location.replace('original.html'+hash);
   return;

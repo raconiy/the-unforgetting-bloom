@@ -28,14 +28,14 @@ img,canvas,video{display:block}
 .cluster{width:min(100vw,195svh);height:auto;aspect-ratio:1.7;left:72%;top:50%;transform:translate(-72%,-50%)}
 .cluster img{position:absolute;height:auto;transform:translate(-50%,-50%) rotate(var(--turn));filter:brightness(var(--br)) blur(var(--blur));user-select:none;pointer-events:none}
 #florals{mask-image:linear-gradient(90deg,transparent 14%,#0006 36%,#000 52%)}
-header,.coverFoot,footer,.foot,#choices,.cinemaBar,.cinemaLinks,.head{display:flex;align-items:center;justify-content:space-between}
+header,.coverFoot,footer,.foot,.cinemaBar,.cinemaLinks,.head{display:flex;align-items:center;justify-content:space-between}
 header,.coverFoot,.cover,footer{position:absolute;left:var(--pad);right:var(--pad)}
 header{top:clamp(24px,4.8svh,72px);z-index:5}
 .imprint{font:500 23px Bloom,serif;letter-spacing:-.03em;gap:13px}
 .imprint img{width:37px;height:37px}
 nav{display:flex;align-items:center;gap:clamp(22px,3vw,68px);font-size:14px;font-weight:500}
 nav .library:before{content:"";display:block;height:16px;width:1px;margin-right:calc(3vw - 10px);background:var(--hair)}
-nav svg,.foot svg,#choices a svg,footer svg,.cinemaLinks svg,.coda div a svg{height:15px;width:15px}
+nav svg,.foot svg,footer svg,.cinemaLinks svg,.coda div a svg{height:15px;width:15px}
 header a:hover,.coverFoot button:hover,.ctas a:hover,.ctas button:hover,footer a:hover,.coda div a:hover,.cinemaLinks a:hover{color:var(--apricot)}
 .cover{right:auto;top:48%;transform:translateY(-48%);z-index:2;pointer-events:none}
 .eyebrow{display:flex;align-items:center;gap:15px;text-transform:uppercase;font-weight:500;font-size:clamp(10px,.8vw,14px);letter-spacing:.19em}
@@ -77,10 +77,10 @@ h1 em{display:inline-block;margin-left:.08em;font-size:1.6em;line-height:.94;col
 h2{margin-top:25px;font-size:clamp(48px,5vw,122px)}
 h2 em{color:#916038}
 .head .eyebrow{color:#845e42}
-.stage,.still,.frame{position:relative;overflow:hidden;background:#080808}
+.stage,.still{position:relative;overflow:hidden;background:#080808}
 #panorama{--pos:32%;aspect-ratio:1920/856;isolation:isolate}
-.still,.still img,.still canvas,.frame img,.frame canvas,#sweep{position:absolute;inset:0;width:100%;height:100%}
-.still img,.frame img,.still canvas,.frame canvas{object-fit:cover}
+.still,.still img,.still canvas,#sweep{position:absolute;inset:0;width:100%;height:100%}
+.still img,.still canvas{object-fit:cover}
 .still.under{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 .wire{position:absolute;left:var(--pos);inset-block:0;width:1px;background:#fff9e9;pointer-events:none;transform:translateX(-50%)}
 .wire b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--paper);display:grid;place-items:center;width:42px;height:42px;box-shadow:0 0 30px #07080360}
@@ -101,7 +101,7 @@ h2 em{color:#916038}
 .marks{display:flex;justify-content:space-between;height:36px;position:relative}
 .marks button{font-size:13px;white-space:nowrap;opacity:.7}
 .marks button:not(:last-child,:first-child){position:absolute;transform:translateX(-50%);height:36px}
-.marks button:hover,.marks button[aria-current=true],.foot a:hover,.foot button:hover,#choices a:hover{color:#a05625;opacity:1}
+.marks button:hover,.marks button[aria-current=true],.foot a:hover,.foot button:hover{color:#a05625;opacity:1}
 .frameNo{font:13px/46px Mono;min-width:6.4em;text-align:right}
 .foot{border-top:1px solid var(--line);margin-top:25px;padding-top:21px;gap:20px;font-size:14px}
 .foot p,.cinemaLinks p{font-size:13px;line-height:1.6;opacity:.73}
@@ -110,17 +110,6 @@ h2 em{color:#916038}
 .pair img{width:100%}
 .pair figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:500 italic 24px Bloom}
 .pair span{font:12px Mono}
-#futures{background:#eae9df}
-#choices{margin:0 0 22px;gap:15px;font-size:14px}
-.tabs{display:flex;gap:22px}
-.tabs button{opacity:.66;border-bottom:1px solid transparent;padding-bottom:6px}
-.tabs button[aria-pressed=true]{border-bottom-color:currentColor;opacity:1}
-#branches{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.frame{aspect-ratio:1.57}
-#branches figcaption{padding-top:14px;font-size:15px}
-#branches figcaption em{font:500 italic 21px Bloom;color:#845e42;margin-right:14px}
-#branches .frame+.frame{margin-top:3px}
-#branches[data-view="p"] .g,#branches[data-view="g"] .p{display:none}
 .coda{position:relative;isolation:isolate;height:76svh;min-height:480px;display:grid;place-items:center;text-align:center;background:#101f1c url(stills/pool.jpg) center/cover}
 .coda:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#02100ff2,#03170fb3 38%,#041309a1)}
 .coda div img{width:50px;height:50px;margin:0 auto 30px}
@@ -141,13 +130,12 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:900px){
   .head{flex-direction:column;align-items:flex-start}.head>p{width:100%;max-width:38em}
-  #branches{grid-template-columns:1fr 1fr;row-gap:25px}
   .foot,.cinemaLinks{flex-direction:column;align-items:flex-start}
   #hint,#switch:before{display:none}
 }
 @media(max-width:760px){
   :root{--pad:6vw}
-  header{top:24px}.imprint{font-size:19px;gap:8px}.imprint img{width:29px;height:29px}nav a:not(.library):not(.prologue),nav .library:before{display:none}nav{font-size:13px}
+  header{top:24px}.imprint{font-size:19px;gap:8px}.imprint img{width:29px;height:29px}nav a:not(.library):not(.prologue):not([href="#studio"]),nav .library:before{display:none}nav{font-size:13px}
   #garden{height:max(100svh,765px);--rad:clamp(72px,17vw,114px)}
   #florals{mask-image:linear-gradient(0deg,black 0%,#000 49%,transparent 69%)}
   .cluster{width:max(174vw,785px);top:66%;left:55%;transform:translate(-72%,-50%)}
@@ -171,8 +159,6 @@ html:has(dialog[open]){overflow:hidden}
   .marks button:nth-child(even){display:none}
   .foot{gap:12px;margin-top:17px;padding-top:15px}
   .pair{grid-template-columns:1fr;gap:22px}
-  #choices{flex-wrap:wrap;font-size:13px;margin-bottom:14px}.tabs{gap:18px}
-  #branches figcaption{font-size:12px;padding-top:5px}#branches figcaption em{margin-right:7px;font-size:18px}
   footer{font-size:13px}footer span{display:none}
   .coda div a{font-size:10px}
 }
@@ -206,3 +192,4 @@ nav .prologue{font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",
 @media(max-width:380px){nav .library svg{display:none}nav{gap:12px;font-size:12px}.imprint img{width:23px;height:23px}}
 @media(max-width:900px){.cinemaLinks{gap:8px}.cinemaLinks p{font-size:12px}}
 @media(max-height:490px) and (orientation:landscape){.cinemaLinks{display:none}#cinema{gap:4px}#cinema video{max-height:calc(94svh - 50px)}}
+@media(max-width:520px){nav .library{display:none}}

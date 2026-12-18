@@ -1,0 +1,93 @@
+/* The compact second study follows Revisit. */
+#studio{position:relative;isolation:isolate;overflow:hidden;background:#071813;color:var(--paper);padding:clamp(48px,5.85vw,104px) var(--pad);--rule:#ebdfc534;--soft:#d2d8c8;--glass:#0a19165e}
+#studio:before,#studio:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#studio:before{background:url(stills/light.jpg) 23% 42%/cover;filter:blur(30px);opacity:.29;inset:-60px;transform:scaleX(-1)}
+#studio:after{background:linear-gradient(180deg,#04110f,transparent 20%,transparent 75%,#071512d9),radial-gradient(ellipse 43% 73% at 30% 33%,#b5a76d45,#09251f49 68%,transparent),linear-gradient(90deg,#07181160 30%,#071814ea 67%,#071814f0)}
+#studio .workbench{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(318px,1fr);align-items:center;gap:clamp(36px,6vw,114px);max-width:1540px;margin:auto}
+#studio .specimen{min-width:0;position:relative}
+#studio .glass{position:relative;aspect-ratio:1.23;min-height:380px;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none}
+#studio .botanical{position:absolute;inset:0;touch-action:pan-y;cursor:grab;mask-image:linear-gradient(0deg,transparent,#000 11%);-webkit-mask-image:linear-gradient(0deg,transparent,#000 11%)}
+#studio .botanical[data-hit]{cursor:pointer}
+#studio .botanical:active{cursor:grabbing}
+#studio canvas{position:absolute;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%) scale(var(--size,1));transform-origin:50% 42%;pointer-events:none;transition:transform .56s cubic-bezier(.22,.7,.3,1)}
+#studio .glass.zoom{--size:1.48}
+#studio .glass.zoom .plus{display:none}
+#studio .modes,#studio #magnify{position:absolute;top:4px;border:1px solid var(--rule);background:#091a16b8;backdrop-filter:blur(6px);border-radius:32px;font:500 13px Sans}
+#studio .modes{display:flex;left:1px;padding:4px}
+#studio .modes button{border-radius:28px;min-height:32px;padding:0 14px;gap:7px}
+#studio .modes button[aria-pressed=true]{color:#15271e;background:#f8f2e5}
+#studio .modes svg{width:15px;height:15px}
+#studio #magnify{right:1px;width:42px;height:42px;justify-content:center}
+#studio #busy,#studio #retryBloom{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);padding:8px 14px;border-radius:24px;background:#071b16cc;font:400 13px Sans;white-space:nowrap}
+#studio #retryBloom{border:1px solid var(--hair);bottom:20%}
+#studio .orbit{display:flex;align-items:center;justify-content:center;margin:14px auto 0;gap:5px;max-width:360px}
+#studio .orbit button{flex:none;justify-content:center;width:42px;height:42px;color:var(--soft)}
+#studio #straight{font:500 13px Sans;font-variant-numeric:tabular-nums;color:var(--apricot)}
+#studio #turn{appearance:none;-webkit-appearance:none;cursor:ew-resize;height:42px;width:min(53%,200px);margin:0;outline-offset:1px;background:linear-gradient(var(--hair),var(--hair)) center/100% 1px no-repeat,linear-gradient(var(--hair),var(--hair)) center/1px 10px no-repeat}
+#turn::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--apricot);width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 5px #f8ce9c1e}
+#turn::-moz-range-thumb{background:var(--apricot);border:0;width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 5px #f8ce9c1e}
+#studio .instruments{width:100%;max-width:444px}
+#studio .eyebrow,#studio h2 em{color:var(--apricot)}
+#studio h2{font-size:clamp(48px,5.3vw,88px);margin:20px 0 27px;letter-spacing:-.045em;line-height:1.02}
+#studio #varieties,#studio #pigments{display:flex;align-items:center;justify-content:flex-start}
+#studio #varieties{gap:clamp(10px,1.2vw,23px)}
+#varieties button,#pigments button{position:relative;aspect-ratio:1;border-radius:50%;justify-content:center}
+#varieties button{width:min(16%,65px);background:radial-gradient(circle at 50% 34%,#8c93766e,#5f84792b);border:1px solid #ffffff16}
+#varieties img{object-fit:contain;width:90%;height:90%;transition:transform .35s;border-radius:50%}
+#varieties button:after,#pigments button:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--apricot);opacity:0;transition:opacity .25s}
+#varieties button[aria-pressed=true]:after,#pigments button[aria-pressed=true]:after{opacity:1}
+#studio .tones{border-top:1px solid var(--rule);margin:clamp(26px,2.5vw,40px) 0 clamp(25px,2.4vw,39px);padding-top:24px}
+#studio .toneName{font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:space-between}
+#studio #shadeName{font-weight:400;color:var(--soft);font-size:14px}
+#studio #pigments{gap:clamp(12px,1.25vw,23px);margin:18px 4px 0}
+#pigments button{width:min(10.7%,36px);background:radial-gradient(ellipse at 35% 32%,#ffffff38,transparent 58%),var(--pigment);box-shadow:inset 0 0 0 1px #fff2}
+#pigments button:first-child{background:#ffffff08}
+#pigments button:first-child img{width:80%;height:80%}
+#pigments button[aria-pressed=true]:not(:first-child):before{content:"";width:10px;height:5px;transform:translateY(-1px) rotate(-45deg);border:solid #2a211d;border-width:0 0 1.5px 1.5px}
+#studio .picks{display:flex;gap:13px}
+#studio .picks button{border-radius:40px;flex:1;min-height:48px;border:1px solid #ebdfc56e;justify-content:center;font-weight:500;font-size:15px;gap:10px}
+#studio .picks svg{color:var(--apricot);stroke-linejoin:round;stroke-linecap:round}
+#studio .instruction{font-size:14px;color:var(--soft);line-height:1.55;max-width:24em;margin:18px 0 9px}
+#studio .restore{display:flex;gap:24px}
+#studio .restore button{font-size:14px;min-height:42px;gap:8px}
+#studio .restore svg{width:16px;height:16px}
+#studio button:disabled{opacity:.46;cursor:default}
+#studio .spoken{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(hover:hover){
+ #varieties button:hover img{transform:scale(1.11)}
+ #pigments button:hover:after,#varieties button:hover:after{opacity:.72}
+ #studio .restore button:hover:enabled,#studio .orbit button:hover:enabled,#studio #magnify:hover{color:var(--apricot)}
+ #studio .picks button:hover:enabled{background-color:#dbbc8824;border-color:var(--apricot)}
+}
+@media(max-width:1050px){
+ #studio .workbench{gap:3.8vw;grid-template-columns:minmax(0,1.35fr) minmax(292px,1fr)}
+ #studio .modes button{padding:0 10px}
+ #studio .glass{aspect-ratio:1.05}
+ #studio .picks button{font-size:14px;gap:6px}
+ #studio .botanical{top:36px}
+}
+@media(max-width:760px){
+ #studio{padding:42px var(--pad) 48px}
+ #studio:after{background:linear-gradient(180deg,#04110f,transparent 31%,#071814b8 57%,#071814 82%),radial-gradient(ellipse 90% 34% at 49% 31%,#b5a76d47,transparent)}
+ #studio .workbench{max-width:480px;display:flex;flex-direction:column;gap:0;align-items:stretch}
+ #studio .instruments{display:contents}
+ #studio .eyebrow{order:-3;font-size:10px}
+ #studio h2{order:-2;margin:12px 0 16px;font-size:clamp(42px,11vw,56px)}
+ #studio #varieties{order:-1;gap:15px}
+ #varieties button{width:clamp(40px,13.5vw,54px)}
+ #studio .glass{margin-top:18px;aspect-ratio:1.11;min-height:0;height:auto}
+ #studio .botanical{top:26px}
+ #studio .modes,#studio #magnify{font-size:11px}
+ #studio .modes{padding:3px}
+ #studio .modes button{min-height:27px;padding:0 9px;gap:4px}
+ #studio #magnify{width:36px;height:36px}
+ #studio .orbit{margin-top:0}
+ #studio .tones{margin:7px 0 22px;padding-top:15px}
+ #studio #pigments{justify-content:space-between;gap:6px;margin-top:13px}
+ #studio .instruction{margin:13px 0 2px;font-size:13px}
+ #studio .picks{gap:10px}
+ #studio .picks button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){#studio *{transition:none!important}}
+#studio #tissue{opacity:0;transition:transform .56s cubic-bezier(.22,.7,.3,1),opacity .2s}
+@media(prefers-reduced-motion:reduce){#studio #tissue{transition:none}}
