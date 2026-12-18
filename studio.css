@@ -30,9 +30,9 @@
 #studio .eyebrow,#studio h2 em{color:var(--apricot)}
 #studio h2{font-size:clamp(48px,5.3vw,88px);margin:20px 0 27px;letter-spacing:-.045em;line-height:1.02}
 #studio #varieties,#studio #pigments{display:flex;align-items:center;justify-content:flex-start}
-#studio #varieties{gap:clamp(10px,1.2vw,23px)}
+#studio #varieties{gap:clamp(15px,1.95vw,30px)}
 #varieties button,#pigments button{position:relative;aspect-ratio:1;border-radius:50%;justify-content:center}
-#varieties button{width:min(16%,65px);background:radial-gradient(circle at 50% 34%,#8c93766e,#5f84792b);border:1px solid #ffffff16}
+#varieties button{width:min(20%,74px);background:radial-gradient(circle at 50% 34%,#8c93766e,#5f84792b);border:1px solid #ffffff16}
 #varieties img{object-fit:contain;width:90%;height:90%;transition:transform .35s;border-radius:50%}
 #varieties button:after,#pigments button:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--apricot);opacity:0;transition:opacity .25s}
 #varieties button[aria-pressed=true]:after,#pigments button[aria-pressed=true]:after{opacity:1}
@@ -73,8 +73,8 @@
  #studio .instruments{display:contents}
  #studio .eyebrow{order:-3;font-size:10px}
  #studio h2{order:-2;margin:12px 0 16px;font-size:clamp(42px,11vw,56px)}
- #studio #varieties{order:-1;gap:15px}
- #varieties button{width:clamp(40px,13.5vw,54px)}
+ #studio #varieties{order:-1;gap:clamp(16px,5vw,24px)}
+ #varieties button{width:clamp(46px,16.5vw,66px)}
  #studio .glass{margin-top:18px;aspect-ratio:1.11;min-height:0;height:auto}
  #studio .botanical{top:26px}
  #studio .modes,#studio #magnify{font-size:11px}

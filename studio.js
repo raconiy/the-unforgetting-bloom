@@ -7,7 +7,7 @@ const flower=$('bloom'), tissue=$('tissue'), fall=$('fall');
 const photoCtx=flower.getContext('2d',{willReadFrequently:true}), proxyCtx=tissue.getContext('2d');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const collection=[
-  ['blush','Blush','rose'],['dahlia','Coral','dahlia'],['gold','Golden','rose'],
+  ['blush','Blush','rose'],['dahlia','Coral','dahlia'],
   ['crocus','White','crocus'],['lily','Speckled','lily']
 ].map(([key,first,last])=>({key,first,last,angle:0,mask:0,color:0,history:[]}));
 const pigments=[

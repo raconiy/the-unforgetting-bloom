@@ -214,15 +214,24 @@ transport($('#time'),[['room/plate',$('.still canvas')],['room/plate-proxy',$('.
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAll()});
 const cinema=$('#cinema'),film=$('video',cinema),filmSource=film.getAttribute('src');
 let resumeAt=0,autoMuted=false;
+const chapters={'#film-lily':21,'#film-rose':41};
+const filmLink=hash=>hash==='#film'||Object.hasOwn(chapters,hash);
+for(const button of document.querySelectorAll(".chapters button"))button.onclick=()=>{
+ const hash='#film-'+button.dataset.scene;
+ history.replaceState(history.state,'',hash);
+ film.currentTime=chapters[hash];
+ film.play().catch(()=>{});
+};
 $('#screen').onclick=()=>{
  pauseAll();cinema.showModal();
  if(!film.hasAttribute('src')){
   film.src=filmSource;
   if(resumeAt)film.currentTime=resumeAt;
  }
+ if(Object.hasOwn(chapters,location.hash))film.currentTime=chapters[location.hash];
  if(autoMuted){film.muted=false;autoMuted=false}
  film.play().catch(err=>{
-  if(err.name==='NotAllowedError'&&location.hash==='#film'&&cinema.open){
+  if(err.name==='NotAllowedError'&&filmLink(location.hash)&&cinema.open){
    film.muted=true;autoMuted=true;film.play().catch(()=>{});
   }
  });
@@ -232,7 +241,7 @@ cinema.onclose=()=>{
  // Stop the large film transfer while the user explores the paired studies.
  resumeAt=film.ended?0:film.currentTime;
  film.pause();film.removeAttribute('src');film.load();
- if(location.hash==='#film')history.replaceState(history.state,'',location.pathname+location.search);
+ if(filmLink(location.hash))history.replaceState(history.state,'',location.pathname+location.search);
 };
 function openSharedStudy(){
  const hash=location.hash;
@@ -244,8 +253,10 @@ function openSharedStudy(){
   location.replace('original.html'+hash);
   return;
  }
- if(hash==='#film'&&!cinema.open)$('#screen').click();
- else if(hash!=='#film'&&cinema.open)cinema.close();
+ if(filmLink(hash)){
+  if(!cinema.open)$('#screen').click();
+  else film.currentTime=chapters[hash]||0;
+ }else if(cinema.open)cinema.close();
 }
 window.addEventListener('hashchange',openSharedStudy);
 openSharedStudy();

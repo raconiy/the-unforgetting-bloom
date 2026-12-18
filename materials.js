@@ -86,7 +86,7 @@ export function render(data, name, shade) {
   const photo=new ImageData(W,H), proxy=new ImageData(W,H);
   const a=photo.data,b=proxy.data;
   const rgb=shade&&[1,3,5].map(p=>parseInt(shade.slice(p,p+2),16));
-  const mid={blush:.76,dahlia:.53,crocus:.74,gold:.63,lily:.54}[name];
+  const mid={blush:.76,dahlia:.53,crocus:.74,lily:.54}[name];
   for(let i=0;i<a.length;i+=4){
     const id=map[i];if(!id)continue;
     const r=raw[i],g=raw[i+1],v=raw[i+2],s=map[i+1];

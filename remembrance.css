@@ -104,7 +104,7 @@ h2 em{color:#916038}
 .marks button:hover,.marks button[aria-current=true],.foot a:hover,.foot button:hover{color:#a05625;opacity:1}
 .frameNo{font:13px/46px Mono;min-width:6.4em;text-align:right}
 .foot{border-top:1px solid var(--line);margin-top:25px;padding-top:21px;gap:20px;font-size:14px}
-.foot p,.cinemaLinks p{font-size:13px;line-height:1.6;opacity:.73}
+.foot p{font-size:13px;line-height:1.6;opacity:.73}
 .foot a,.foot button,.cinemaLinks a{flex:none}
 .pair{margin-top:35px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .pair img{width:100%}
@@ -123,6 +123,11 @@ footer span,.cinemaBar span{font:500 italic 25px Bloom;margin-right:auto}
 #cinema video{width:100%;min-height:0;max-height:80svh;background:black;object-fit:contain}
 #dismiss{width:44px;height:44px}
 .cinemaLinks{font-size:14px;gap:30px}
+.chapters{display:flex;align-items:center;gap:clamp(18px,3vw,42px);flex-wrap:wrap}
+.chapters button{font-size:14px;min-height:40px;gap:8px}
+.chapters span{font:12px Mono;color:var(--apricot)}
+.chapters button:hover{color:var(--apricot)}
+@media(max-width:420px){.chapters{gap:14px}.chapters button{gap:5px;font-size:13px}.chapters span{font-size:11px}}
 html:has(dialog[open]){overflow:hidden}
 @media(min-aspect-ratio:2/1){.cluster{width:96vw}.cover{top:50%}h1{font-size:11svh}.line{font-size:3.2svh}}
 @media(max-aspect-ratio:5/4) and (min-width:761px){
@@ -190,6 +195,6 @@ html:has(dialog[open]){overflow:hidden}
 nav .prologue{font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;letter-spacing:.09em;white-space:nowrap}
 @media(max-width:760px){nav{gap:16px}.imprint{font-size:clamp(15px,4.55vw,19px)}nav .library{gap:6px}}
 @media(max-width:380px){nav .library svg{display:none}nav{gap:12px;font-size:12px}.imprint img{width:23px;height:23px}}
-@media(max-width:900px){.cinemaLinks{gap:8px}.cinemaLinks p{font-size:12px}}
+@media(max-width:900px){.cinemaLinks{gap:8px}}
 @media(max-height:490px) and (orientation:landscape){.cinemaLinks{display:none}#cinema{gap:4px}#cinema video{max-height:calc(94svh - 50px)}}
 @media(max-width:520px){nav .library{display:none}}
