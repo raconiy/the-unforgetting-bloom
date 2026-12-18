@@ -126,22 +126,61 @@ $$('.tabs button').forEach(b=>b.onclick=()=>{
 // Present only complete, synchronized sets of frames, even while scrubbing.
 const players=[];
 function pauseAll(){players.forEach(p=>p.pause())}
-function stream(path,sheet){
- const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
- let cur=-1;
- const ready=new Promise((yes,no)=>{
-  v.onloadeddata=()=>{cur=0;yes()};v.onerror=()=>no(Error(path));
-  v.src='media/'+path+'.mp4';v.load();
+// A slow download is fine. Time out only when a load or seek stops progressing.
+function waitForVideo(video,event,action){
+ return new Promise((resolve,reject)=>{
+  let guard;
+  const reset=()=>{clearTimeout(guard);guard=setTimeout(()=>finish(Error('Stalled '+event)),25000)};
+  const failed=()=>finish(video.error||Error('Video unavailable'));
+  const done=()=>finish();
+  function finish(err){
+   clearTimeout(guard);
+   video.removeEventListener(event,done);
+   video.removeEventListener('error',failed);
+   video.removeEventListener('progress',reset);
+   if(err)reject(err);else resolve();
+  }
+  video.addEventListener(event,done);
+  video.addEventListener('error',failed);
+  video.addEventListener('progress',reset);
+  reset();
+  try{action?.()}catch(err){finish(err)}
  });
- async function seek(t){
-   await ready;if(t===cur)return;
-   await new Promise((yes,no)=>{
-    const guard=setTimeout(()=>no(Error('timeout')),18000);
-    v.onseeked=()=>{clearTimeout(guard);cur=t;yes()};
-    v.currentTime=(t+.2)/16;
-   });
+}
+function stream(path,sheet){
+ let v=null,cur=-1,offset=0;
+ function release(){
+  if(v){v.removeAttribute('src');v.load();v=null}
+  cur=-1;
  }
- return {seek,draw(){sheet.getContext('2d').drawImage(v,0,0,sheet.width,sheet.height)}};
+ function buffered(t){
+  if(!v)return false;
+  const sec=(t-offset+.2)/16;
+  for(let i=0;i<v.buffered.length;i++){
+   if(v.buffered.start(i)<=sec&&sec<v.buffered.end(i))return true;
+  }
+  return false;
+ }
+ async function seek(t){
+  if(t===cur)return;
+  // The two panorama excerpts start at the same keyframe, local frame 62.
+  // Keep a buffered full clip when playing straight through this boundary.
+  const skip=path.startsWith('room/')&&t>=62&&
+   (offset===62||!v||(Math.abs(t-cur)>1&&!buffered(t)))?62:0;
+  if(!v||offset!==skip||v.error){
+   release();offset=skip;
+   v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+   await waitForVideo(v,'loadedmetadata',()=>{
+    v.src='media/'+path+(offset?'-bloom':'')+'.mp4';v.load();
+   });
+  }
+  if(cur!==-1||t!==offset){
+   await waitForVideo(v,'seeked',()=>{v.currentTime=(t-offset+.2)/16});
+  }
+  if(v.readyState<2)await waitForVideo(v,'loadeddata');
+  cur=t;
+ }
+ return {seek,release,draw(){sheet.getContext('2d').drawImage(v,0,0,sheet.width,sheet.height)}};
 }
 function transport(root,pairs,steps,offset,stage){
  let streams=null,busy=false,shown=64,target=64,playing=false,timer=null;
@@ -176,7 +215,7 @@ function transport(root,pairs,steps,offset,stage){
      }
     }while(shown!==target);
    }catch(err){
-    pause();streams=null;target=shown;reflect(shown);console.warn('Playback unavailable',err);
+    pause();streams?.forEach(m=>m.release());streams=null;target=shown;reflect(shown);console.warn('Playback unavailable',err);
     num.innerHTML='<a href="original.html">Open studies ↗</a>';
    }finally{busy=false;root.removeAttribute('aria-busy')}
  }
@@ -192,11 +231,26 @@ function transport(root,pairs,steps,offset,stage){
 transport($('#time'),[['room/plate',$('.still canvas')],['room/plate-proxy',$('.under canvas')]],['First visit','Far side','Full bloom','Front view','Revisit'],32,pano);
 transport($('#branchTime'),paired,['Bud','Branch','Diverge','Rewind C','Final pose'],0,$('#branches'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAll()});
-const cinema=$('#cinema'),film=$('video',cinema);
-$('#screen').onclick=()=>{pauseAll();cinema.showModal();film.play().catch(()=>{if(location.hash==="#film"&&cinema.open){film.muted=true;film.play().catch(()=>{})}})};
+const cinema=$('#cinema'),film=$('video',cinema),filmSource=film.getAttribute('src');
+let resumeAt=0,autoMuted=false;
+$('#screen').onclick=()=>{
+ pauseAll();cinema.showModal();
+ if(!film.hasAttribute('src')){
+  film.src=filmSource;
+  if(resumeAt)film.currentTime=resumeAt;
+ }
+ if(autoMuted){film.muted=false;autoMuted=false}
+ film.play().catch(err=>{
+  if(err.name==='NotAllowedError'&&location.hash==='#film'&&cinema.open){
+   film.muted=true;autoMuted=true;film.play().catch(()=>{});
+  }
+ });
+};
 $('#dismiss').onclick=()=>cinema.close();
 cinema.onclose=()=>{
- film.pause();
+ // Stop the large film transfer while the user explores the paired studies.
+ resumeAt=film.ended?0:film.currentTime;
+ film.pause();film.removeAttribute('src');film.load();
  if(location.hash==='#film')history.replaceState(history.state,'',location.pathname+location.search);
 };
 function openSharedStudy(){
